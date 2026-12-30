@@ -1,0 +1,214 @@
+{
+  "guide": "2027-Q1",
+  "reading": {
+    "submission": {
+      "insured": {
+        "value": "Tolland Furniture",
+        "source": {
+          "file": "application.pdf",
+          "page": 1,
+          "quote": "Named insured Tolland Furniture"
+        }
+      },
+      "industry": {
+        "value": "Furniture manufacturing",
+        "source": {
+          "file": "application.pdf",
+          "page": 1,
+          "quote": "Nature of business Furniture manufacturing"
+        }
+      },
+      "startDate": {
+        "value": "2027-02-01",
+        "source": {
+          "file": "application.pdf",
+          "page": 1,
+          "quote": "Proposed start date February 1, 2027"
+        }
+      },
+      "statedTotal": {
+        "value": 8900000,
+        "source": {
+          "file": "application.pdf",
+          "page": 1,
+          "quote": "Total insured value $8,900,000"
+        }
+      },
+      "claimsFrom": {
+        "value": "2021-11-01",
+        "source": {
+          "file": "claims.pdf",
+          "page": 1,
+          "quote": "Period covered November 1, 2021 to December 2, 2026"
+        }
+      },
+      "claimsIssued": {
+        "value": "2026-12-02",
+        "source": {
+          "file": "claims.pdf",
+          "page": 1,
+          "quote": "Issued on December 2, 2026"
+        }
+      },
+      "locations": [
+        {
+          "address": {
+            "value": "61 Mill Rd, High Point",
+            "source": {
+              "file": "schedule.xlsx",
+              "page": 1,
+              "quote": "61 Mill Rd, High Point"
+            }
+          },
+          "state": {
+            "value": "NC",
+            "source": {
+              "file": "schedule.xlsx",
+              "page": 1,
+              "quote": "61 Mill Rd, High Point | NC"
+            }
+          },
+          "building": {
+            "value": "Joisted masonry",
+            "source": {
+              "file": "schedule.xlsx",
+              "page": 1,
+              "quote": "Joisted masonry"
+            }
+          },
+          "yearBuilt": {
+            "value": 1974,
+            "source": {
+              "file": "schedule.xlsx",
+              "page": 1,
+              "quote": "Joisted masonry | 1974"
+            }
+          },
+          "insuredValue": {
+            "value": 7400000,
+            "source": {
+              "file": "schedule.xlsx",
+              "page": 1,
+              "quote": "1974 | 7400000"
+            }
+          }
+        },
+        {
+          "address": {
+            "value": "12 Depot St, Lexington",
+            "source": {
+              "file": "schedule.xlsx",
+              "page": 1,
+              "quote": "12 Depot St, Lexington"
+            }
+          },
+          "state": {
+            "value": "NC",
+            "source": {
+              "file": "schedule.xlsx",
+              "page": 1,
+              "quote": "12 Depot St, Lexington | NC"
+            }
+          },
+          "building": {
+            "value": "Masonry non-combustible",
+            "source": {
+              "file": "schedule.xlsx",
+              "page": 1,
+              "quote": "Masonry non-combustible"
+            }
+          },
+          "yearBuilt": {
+            "value": 1996,
+            "source": {
+              "file": "schedule.xlsx",
+              "page": 1,
+              "quote": "Masonry non-combustible | 1996"
+            }
+          },
+          "insuredValue": {
+            "value": 4500000,
+            "source": {
+              "file": "schedule.xlsx",
+              "page": 1,
+              "quote": "1996 | 4500000"
+            }
+          }
+        }
+      ]
+    },
+    "unsupported": [],
+    "usage": {
+      "model": "claude-opus-5-6",
+      "input": 2387,
+      "output": 826
+    }
+  },
+  "checked": {
+    "findings": [
+      {
+        "kind": "conflict",
+        "rule": "total",
+        "about": "statedTotal",
+        "detail": "The stated total is $8,900,000 but the locations add up to $11,900,000."
+      }
+    ],
+    "total": 11900000,
+    "signer": "senior"
+  },
+  "checking": {
+    "notes": [
+      {
+        "kind": "history",
+        "detail": "Tolland Furniture previously held policy POL-20311 with us through Halden Brokerage, covering 61 Mill Rd, High Point. The system shows it as expired and not renewed by the insured, dated February 1, 2023; 12 Depot St, Lexington is not listed on it.",
+        "record": "POL-20311"
+      }
+    ],
+    "searches": [
+      "Tolland Furniture",
+      "Tolland",
+      "61 Mill",
+      "Mill Rd",
+      "12 Depot",
+      "Depot St"
+    ],
+    "usage": {
+      "model": "claude-opus-5-6",
+      "input": 6344,
+      "output": 826
+    }
+  },
+  "draft": {
+    "recommendation": "ask_broker",
+    "summary": "The application states a total insured value of $8,900,000, but the two locations on the schedule add up to $11,900,000, a difference of $3,000,000. We suggest asking the broker which figures are correct before the submission moves forward.",
+    "reasons": [
+      {
+        "text": "The application gives a total insured value of $8,900,000, while the location schedule adds up to $11,900,000.",
+        "basis": "finding.0"
+      },
+      {
+        "text": "61 Mill Rd, High Point is listed on the schedule at $7,400,000, and this value needs to be confirmed.",
+        "basis": "locations.0"
+      },
+      {
+        "text": "12 Depot St, Lexington is listed on the schedule at $4,500,000, and this value needs to be confirmed.",
+        "basis": "locations.1"
+      },
+      {
+        "text": "Tolland Furniture previously held policy POL-20311 with us through Halden Brokerage covering 61 Mill Rd, High Point but not 12 Depot St, Lexington, and it shows as expired and not renewed by the insured, dated February 1, 2023.",
+        "basis": "note.0"
+      }
+    ],
+    "email": {
+      "subject": "Tolland Furniture: please confirm the total insured value",
+      "body": "Hello,\n\nThank you for sending the submission for Tolland Furniture, with a proposed start date of February 1, 2027.\n\nThe total insured value on the application does not match the location schedule. The application (application.pdf) shows $8,900,000. The schedule (schedule.xlsx) adds up to $11,900,000, made up of:\n\n- 61 Mill Rd, High Point, NC: $7,400,000\n- 12 Depot St, Lexington, NC: $4,500,000\n\nCould you please confirm the correct insured value for each location and the correct total, and send us a corrected copy of whichever document needs to change?\n\nThank you for your help.\n\nTarnfield Underwriting"
+    },
+    "queue": "ask",
+    "usage": {
+      "model": "claude-opus-5-6",
+      "input": 2085,
+      "output": 630
+    }
+  },
+  "seconds": 21
+}

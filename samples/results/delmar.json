@@ -1,0 +1,251 @@
+{
+  "guide": "2027-Q1",
+  "reading": {
+    "submission": {
+      "insured": {
+        "value": "Delmar Print Works",
+        "source": {
+          "file": "application.pdf",
+          "page": 1,
+          "quote": "Named insured Delmar Print Works"
+        }
+      },
+      "industry": {
+        "value": "Commercial printing",
+        "source": {
+          "file": "application.pdf",
+          "page": 1,
+          "quote": "Nature of business Commercial printing"
+        }
+      },
+      "startDate": {
+        "value": "2027-03-01",
+        "source": {
+          "file": "application.pdf",
+          "page": 1,
+          "quote": "Proposed start date March 1, 2027"
+        }
+      },
+      "statedTotal": {
+        "value": 18400000,
+        "source": {
+          "file": "application.pdf",
+          "page": 1,
+          "quote": "Total insured value $18,400,000"
+        }
+      },
+      "claimsFrom": {
+        "value": "2021-12-15",
+        "source": {
+          "file": "claims.pdf",
+          "page": 1,
+          "quote": "Period covered December 15, 2021 to December 15, 2026"
+        }
+      },
+      "claimsIssued": {
+        "value": "2026-12-15",
+        "source": {
+          "file": "claims.pdf",
+          "page": 1,
+          "quote": "Issued on December 15, 2026"
+        }
+      },
+      "locations": [
+        {
+          "address": {
+            "value": "410 Kiser St, Dayton",
+            "source": {
+              "file": "schedule.xlsx",
+              "page": 1,
+              "quote": "410 Kiser St, Dayton"
+            }
+          },
+          "state": {
+            "value": "OH",
+            "source": {
+              "file": "schedule.xlsx",
+              "page": 1,
+              "quote": "410 Kiser St, Dayton | OH"
+            }
+          },
+          "building": {
+            "value": "Joisted masonry",
+            "source": {
+              "file": "schedule.xlsx",
+              "page": 1,
+              "quote": "410 Kiser St, Dayton | OH | Joisted masonry"
+            }
+          },
+          "yearBuilt": {
+            "value": 1987,
+            "source": {
+              "file": "schedule.xlsx",
+              "page": 1,
+              "quote": "Joisted masonry | 1987"
+            }
+          },
+          "insuredValue": {
+            "value": 7200000,
+            "source": {
+              "file": "schedule.xlsx",
+              "page": 1,
+              "quote": "1987 | 7200000"
+            }
+          }
+        },
+        {
+          "address": {
+            "value": "2280 Front St, Toledo",
+            "source": {
+              "file": "schedule.xlsx",
+              "page": 1,
+              "quote": "2280 Front St, Toledo"
+            }
+          },
+          "state": {
+            "value": "OH",
+            "source": {
+              "file": "schedule.xlsx",
+              "page": 1,
+              "quote": "2280 Front St, Toledo | OH"
+            }
+          },
+          "building": {
+            "value": "Masonry non-combustible",
+            "source": {
+              "file": "schedule.xlsx",
+              "page": 1,
+              "quote": "2280 Front St, Toledo | OH | Masonry non-combustible"
+            }
+          },
+          "yearBuilt": {
+            "value": 2003,
+            "source": {
+              "file": "schedule.xlsx",
+              "page": 1,
+              "quote": "Masonry non-combustible | 2003"
+            }
+          },
+          "insuredValue": {
+            "value": 6100000,
+            "source": {
+              "file": "schedule.xlsx",
+              "page": 1,
+              "quote": "2003 | 6100000"
+            }
+          }
+        },
+        {
+          "address": {
+            "value": "95 Canal Park, Akron",
+            "source": {
+              "file": "schedule.xlsx",
+              "page": 1,
+              "quote": "95 Canal Park, Akron"
+            }
+          },
+          "state": {
+            "value": "OH",
+            "source": {
+              "file": "schedule.xlsx",
+              "page": 1,
+              "quote": "95 Canal Park, Akron | OH"
+            }
+          },
+          "building": {
+            "value": "Joisted masonry",
+            "source": {
+              "file": "schedule.xlsx",
+              "page": 1,
+              "quote": "95 Canal Park, Akron | OH | Joisted masonry"
+            }
+          },
+          "yearBuilt": {
+            "value": null
+          },
+          "insuredValue": {
+            "value": 5100000,
+            "source": {
+              "file": "schedule.xlsx",
+              "page": 1,
+              "quote": "5100000"
+            }
+          }
+        }
+      ]
+    },
+    "unsupported": [],
+    "usage": {
+      "model": "claude-opus-5-6",
+      "input": 2454,
+      "output": 1095
+    }
+  },
+  "checked": {
+    "findings": [
+      {
+        "kind": "missing",
+        "rule": "required",
+        "about": "locations.2.yearBuilt",
+        "detail": "95 Canal Park, Akron has no year built."
+      }
+    ],
+    "total": 18400000,
+    "signer": "senior"
+  },
+  "checking": {
+    "notes": [],
+    "searches": [
+      "Delmar Print Works",
+      "Delmar",
+      "410 Kiser",
+      "Kiser",
+      "2280 Front",
+      "Front St",
+      "95 Canal",
+      "Canal Park",
+      "Del Mar",
+      "Print Works",
+      "Printworks",
+      "Printing",
+      "2280",
+      "Front",
+      "Canal",
+      "410"
+    ],
+    "usage": {
+      "model": "claude-opus-5-6",
+      "input": 6697,
+      "output": 1113
+    }
+  },
+  "draft": {
+    "recommendation": "ask_broker",
+    "summary": "The year built is missing for 95 Canal Park, Akron, so we suggest asking the broker for it before the review goes further. The rest of the Delmar Print Works submission has no open findings, and the three location values add up to the stated total of $18,400,000.",
+    "reasons": [
+      {
+        "text": "The property schedule gives no year built for 95 Canal Park, Akron, and this is a required item.",
+        "basis": "finding.0"
+      },
+      {
+        "text": "The Akron location is a joisted masonry building insured for $5,100,000, and year built is the only detail missing from its entry.",
+        "basis": "locations.2"
+      },
+      {
+        "text": "The stated total insured value of $18,400,000 matches the sum of the three locations, so no question is needed on values.",
+        "basis": "statedTotal"
+      }
+    ],
+    "email": {
+      "subject": "Delmar Print Works: year built needed for 95 Canal Park, Akron",
+      "body": "Hello,\n\nThank you for sending the submission for Delmar Print Works, with a proposed start date of March 1, 2027.\n\nThe property schedule (schedule.xlsx) does not show a year built for 95 Canal Park, Akron, OH. Could you please send us the year this building was built, or an updated schedule that includes it?\n\nThank you for your help.\n\nTarnfield Underwriting"
+    },
+    "queue": "ask",
+    "usage": {
+      "model": "claude-opus-5-6",
+      "input": 2222,
+      "output": 439
+    }
+  },
+  "seconds": 24
+}

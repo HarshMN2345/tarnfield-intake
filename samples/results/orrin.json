@@ -1,0 +1,215 @@
+{
+  "guide": "2027-Q1",
+  "reading": {
+    "submission": {
+      "insured": {
+        "value": "Orrin Cold Storage",
+        "source": {
+          "file": "application.pdf",
+          "page": 1,
+          "quote": "Named insured Orrin Cold Storage"
+        }
+      },
+      "industry": {
+        "value": "Cold storage",
+        "source": {
+          "file": "application.pdf",
+          "page": 1,
+          "quote": "Nature of business Cold storage"
+        }
+      },
+      "startDate": {
+        "value": "2027-04-01",
+        "source": {
+          "file": "application.pdf",
+          "page": 1,
+          "quote": "Proposed start date April 1, 2027"
+        }
+      },
+      "statedTotal": {
+        "value": 62000000,
+        "source": {
+          "file": "application.pdf",
+          "page": 1,
+          "quote": "Total insured value $62,000,000"
+        }
+      },
+      "claimsFrom": {
+        "value": "2021-10-01",
+        "source": {
+          "file": "claims.pdf",
+          "page": 1,
+          "quote": "Period covered October 1, 2021 to November 20, 2026"
+        }
+      },
+      "claimsIssued": {
+        "value": "2026-11-20",
+        "source": {
+          "file": "claims.pdf",
+          "page": 1,
+          "quote": "Issued on November 20, 2026"
+        }
+      },
+      "locations": [
+        {
+          "address": {
+            "value": "8800 Lakeshore Rd, Milwaukee",
+            "source": {
+              "file": "schedule.xlsx",
+              "page": 1,
+              "quote": "8800 Lakeshore Rd, Milwaukee"
+            }
+          },
+          "state": {
+            "value": "WI",
+            "source": {
+              "file": "schedule.xlsx",
+              "page": 1,
+              "quote": "8800 Lakeshore Rd, Milwaukee | WI"
+            }
+          },
+          "building": {
+            "value": "Fire resistive",
+            "source": {
+              "file": "schedule.xlsx",
+              "page": 1,
+              "quote": "Fire resistive"
+            }
+          },
+          "yearBuilt": {
+            "value": 2015,
+            "source": {
+              "file": "schedule.xlsx",
+              "page": 1,
+              "quote": "Fire resistive | 2015"
+            }
+          },
+          "insuredValue": {
+            "value": 34000000,
+            "source": {
+              "file": "schedule.xlsx",
+              "page": 1,
+              "quote": "2015 | 34000000"
+            }
+          }
+        },
+        {
+          "address": {
+            "value": "455 Dock St, Green Bay",
+            "source": {
+              "file": "schedule.xlsx",
+              "page": 1,
+              "quote": "455 Dock St, Green Bay"
+            }
+          },
+          "state": {
+            "value": "WI",
+            "source": {
+              "file": "schedule.xlsx",
+              "page": 1,
+              "quote": "455 Dock St, Green Bay | WI"
+            }
+          },
+          "building": {
+            "value": "Non-combustible",
+            "source": {
+              "file": "schedule.xlsx",
+              "page": 1,
+              "quote": "Non-combustible"
+            }
+          },
+          "yearBuilt": {
+            "value": 2011,
+            "source": {
+              "file": "schedule.xlsx",
+              "page": 1,
+              "quote": "Non-combustible | 2011"
+            }
+          },
+          "insuredValue": {
+            "value": 28000000,
+            "source": {
+              "file": "schedule.xlsx",
+              "page": 1,
+              "quote": "2011 | 28000000"
+            }
+          }
+        }
+      ]
+    },
+    "unsupported": [],
+    "usage": {
+      "model": "claude-opus-5-6",
+      "input": 2410,
+      "output": 834
+    }
+  },
+  "checked": {
+    "findings": [
+      {
+        "kind": "exception",
+        "rule": "industry",
+        "about": "industry",
+        "detail": "Cold storage is not on the list of accepted industries."
+      }
+    ],
+    "total": 62000000,
+    "signer": "chief"
+  },
+  "checking": {
+    "notes": [],
+    "searches": [
+      "Orrin Cold Storage",
+      "Orrin",
+      "8800 Lakeshore",
+      "Lakeshore",
+      "455 Dock",
+      "Dock St",
+      "Cold Storage",
+      "8800",
+      "Lake Shore",
+      "455",
+      "Dock",
+      "Green Bay"
+    ],
+    "usage": {
+      "model": "claude-opus-5-6",
+      "input": 6016,
+      "output": 835
+    }
+  },
+  "draft": {
+    "recommendation": "decline",
+    "summary": "Orrin Cold Storage is in cold storage, which is not on the list of accepted industries, so accepting it would need an exception. The submission covers two Wisconsin locations insured for $62,000,000 in total, with a proposed start date of April 1, 2027.",
+    "reasons": [
+      {
+        "text": "Cold storage is not on the list of accepted industries, and this is the main reason for suggesting a decline.",
+        "basis": "finding.0"
+      },
+      {
+        "text": "The application itself gives the nature of business as cold storage, so the industry is not in doubt.",
+        "basis": "industry"
+      },
+      {
+        "text": "The stated total of $62,000,000 matches the sum of the two locations, so the exception would apply to the full amount.",
+        "basis": "statedTotal"
+      },
+      {
+        "text": "The Milwaukee location is a fire resistive building from 2015 insured for $34,000,000, and no finding was raised against it.",
+        "basis": "locations.0"
+      },
+      {
+        "text": "The Green Bay location is a non-combustible building from 2011 insured for $28,000,000, and no finding was raised against it.",
+        "basis": "locations.1"
+      }
+    ],
+    "email": null,
+    "queue": "outside",
+    "usage": {
+      "model": "claude-opus-5-6",
+      "input": 1895,
+      "output": 370
+    }
+  },
+  "seconds": 18
+}

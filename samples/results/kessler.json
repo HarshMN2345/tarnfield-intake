@@ -1,0 +1,158 @@
+{
+  "guide": "2027-Q1",
+  "reading": {
+    "submission": {
+      "insured": {
+        "value": "Kessler Machine Shop",
+        "source": {
+          "file": "application.pdf",
+          "page": 1,
+          "quote": "Named insured Kessler Machine Shop"
+        }
+      },
+      "industry": {
+        "value": "Machine shop",
+        "source": {
+          "file": "application.pdf",
+          "page": 1,
+          "quote": "Nature of business Machine shop"
+        }
+      },
+      "startDate": {
+        "value": "2027-02-15",
+        "source": {
+          "file": "application.pdf",
+          "page": 1,
+          "quote": "Proposed start date February 15, 2027"
+        }
+      },
+      "statedTotal": {
+        "value": 6300000,
+        "source": {
+          "file": "application.pdf",
+          "page": 1,
+          "quote": "Total insured value $6,300,000"
+        }
+      },
+      "claimsFrom": {
+        "value": "2021-12-01",
+        "source": {
+          "file": "claims.pdf",
+          "page": 1,
+          "quote": "Period covered December 1, 2021 to December 8, 2026"
+        }
+      },
+      "claimsIssued": {
+        "value": "2026-12-08",
+        "source": {
+          "file": "claims.pdf",
+          "page": 1,
+          "quote": "Issued on December 8, 2026"
+        }
+      },
+      "locations": [
+        {
+          "address": {
+            "value": "1720 Harding Ave, Fort Wayne",
+            "source": {
+              "file": "schedule.xlsx",
+              "page": 1,
+              "quote": "1720 Harding Ave, Fort Wayne"
+            }
+          },
+          "state": {
+            "value": "IN",
+            "source": {
+              "file": "schedule.xlsx",
+              "page": 1,
+              "quote": "1720 Harding Ave, Fort Wayne | IN"
+            }
+          },
+          "building": {
+            "value": "Non-combustible",
+            "source": {
+              "file": "schedule.xlsx",
+              "page": 1,
+              "quote": "IN | Non-combustible"
+            }
+          },
+          "yearBuilt": {
+            "value": 2009,
+            "source": {
+              "file": "schedule.xlsx",
+              "page": 1,
+              "quote": "Non-combustible | 2009"
+            }
+          },
+          "insuredValue": {
+            "value": 6300000,
+            "source": {
+              "file": "schedule.xlsx",
+              "page": 1,
+              "quote": "2009 | 6300000"
+            }
+          }
+        }
+      ]
+    },
+    "unsupported": [],
+    "usage": {
+      "model": "claude-opus-5-6",
+      "input": 2346,
+      "output": 584
+    }
+  },
+  "checked": {
+    "findings": [],
+    "total": 6300000,
+    "signer": "underwriter"
+  },
+  "checking": {
+    "notes": [],
+    "searches": [
+      "Kessler Machine Shop",
+      "Kessler",
+      "1720 Harding",
+      "Harding"
+    ],
+    "usage": {
+      "model": "claude-opus-5-6",
+      "input": 3132,
+      "output": 400
+    }
+  },
+  "draft": {
+    "recommendation": "quote",
+    "summary": "Kessler Machine Shop's submission has no open findings, and its stated total of $6,300,000 matches the location schedule. It covers one machine shop location in Fort Wayne, Indiana, with a proposed start date of February 15, 2027.",
+    "reasons": [
+      {
+        "text": "The stated total insured value of $6,300,000 matches the total from the location schedule.",
+        "basis": "statedTotal"
+      },
+      {
+        "text": "The only location, 1720 Harding Ave in Fort Wayne, Indiana, is a non-combustible building from 2009 insured for $6,300,000.",
+        "basis": "locations.0"
+      },
+      {
+        "text": "The claims report covers just over five years, from December 1, 2021 to December 8, 2026.",
+        "basis": "claimsFrom"
+      },
+      {
+        "text": "The claims report was issued on December 8, 2026, about ten weeks before the proposed start date.",
+        "basis": "claimsIssued"
+      },
+      {
+        "text": "The application describes the business as a machine shop, and no findings were raised about it.",
+        "basis": "industry"
+      }
+    ],
+    "email": null,
+    "queue": "ready",
+    "usage": {
+      "model": "claude-opus-5-6",
+      "input": 1560,
+      "output": 350
+    }
+  },
+  "seconds": 13
+}

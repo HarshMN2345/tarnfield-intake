@@ -1,0 +1,212 @@
+{
+  "guide": "2027-Q1",
+  "reading": {
+    "submission": {
+      "insured": {
+        "value": "Benning Hotels",
+        "source": {
+          "file": "application.pdf",
+          "page": 1,
+          "quote": "Named insured Benning Hotels"
+        }
+      },
+      "industry": {
+        "value": "Hotel",
+        "source": {
+          "file": "application.pdf",
+          "page": 1,
+          "quote": "Nature of business Hotel"
+        }
+      },
+      "startDate": {
+        "value": "2027-03-15",
+        "source": {
+          "file": "application.pdf",
+          "page": 1,
+          "quote": "Proposed start date March 15, 2027"
+        }
+      },
+      "statedTotal": {
+        "value": 9600000,
+        "source": {
+          "file": "application.pdf",
+          "page": 1,
+          "quote": "Total insured value $9,600,000"
+        }
+      },
+      "claimsFrom": {
+        "value": "2021-09-30",
+        "source": {
+          "file": "claims.pdf",
+          "page": 1,
+          "quote": "Period covered September 30, 2021 to December 10, 2026"
+        }
+      },
+      "claimsIssued": {
+        "value": "2026-12-10",
+        "source": {
+          "file": "claims.pdf",
+          "page": 1,
+          "quote": "Issued on December 10, 2026"
+        }
+      },
+      "locations": [
+        {
+          "address": {
+            "value": "300 River St, Knoxville",
+            "source": {
+              "file": "schedule.xlsx",
+              "page": 1,
+              "quote": "300 River St, Knoxville"
+            }
+          },
+          "state": {
+            "value": "TN",
+            "source": {
+              "file": "schedule.xlsx",
+              "page": 1,
+              "quote": "300 River St, Knoxville | TN"
+            }
+          },
+          "building": {
+            "value": "Fire resistive",
+            "source": {
+              "file": "schedule.xlsx",
+              "page": 1,
+              "quote": "TN | Fire resistive"
+            }
+          },
+          "yearBuilt": {
+            "value": 2006,
+            "source": {
+              "file": "schedule.xlsx",
+              "page": 1,
+              "quote": "Fire resistive | 2006"
+            }
+          },
+          "insuredValue": {
+            "value": 5800000,
+            "source": {
+              "file": "schedule.xlsx",
+              "page": 1,
+              "quote": "2006 | 5800000"
+            }
+          }
+        },
+        {
+          "address": {
+            "value": "77 Gulf Blvd, Clearwater",
+            "source": {
+              "file": "schedule.xlsx",
+              "page": 1,
+              "quote": "77 Gulf Blvd, Clearwater"
+            }
+          },
+          "state": {
+            "value": "FL",
+            "source": {
+              "file": "schedule.xlsx",
+              "page": 1,
+              "quote": "77 Gulf Blvd, Clearwater | FL"
+            }
+          },
+          "building": {
+            "value": "Masonry non-combustible",
+            "source": {
+              "file": "schedule.xlsx",
+              "page": 1,
+              "quote": "FL | Masonry non-combustible"
+            }
+          },
+          "yearBuilt": {
+            "value": 2001,
+            "source": {
+              "file": "schedule.xlsx",
+              "page": 1,
+              "quote": "Masonry non-combustible | 2001"
+            }
+          },
+          "insuredValue": {
+            "value": 3800000,
+            "source": {
+              "file": "schedule.xlsx",
+              "page": 1,
+              "quote": "2001 | 3800000"
+            }
+          }
+        }
+      ]
+    },
+    "unsupported": [],
+    "usage": {
+      "model": "claude-opus-5-6",
+      "input": 2365,
+      "output": 826
+    }
+  },
+  "checked": {
+    "findings": [
+      {
+        "kind": "exception",
+        "rule": "state",
+        "about": "locations.1.state",
+        "detail": "77 Gulf Blvd, Clearwater is in FL, which is not an accepted state."
+      }
+    ],
+    "total": 9600000,
+    "signer": "senior"
+  },
+  "checking": {
+    "notes": [],
+    "searches": [
+      "Benning",
+      "300 River",
+      "77 Gulf",
+      "Knoxville",
+      "Clearwater",
+      "River",
+      "Gulf",
+      "Hotel",
+      "Benn"
+    ],
+    "usage": {
+      "model": "claude-opus-5-6",
+      "input": 5634,
+      "output": 718
+    }
+  },
+  "draft": {
+    "recommendation": "refer",
+    "summary": "One of the two Benning Hotels locations, 77 Gulf Blvd in Clearwater, is in Florida, which is not an accepted state, so this needs a senior underwriter's decision. The submission covers two hotel properties with a total insured value of $9,600,000 and a proposed start date of March 15, 2027.",
+    "reasons": [
+      {
+        "text": "77 Gulf Blvd, Clearwater is in Florida, which is not an accepted state, and this is the only exception found.",
+        "basis": "finding.0"
+      },
+      {
+        "text": "The Clearwater building accounts for $3,800,000 of the $9,600,000 total, so the exception affects a large share of the submission.",
+        "basis": "locations.1"
+      },
+      {
+        "text": "The other location, 300 River St in Knoxville, Tennessee, is a fire resistive building from 2006 insured for $5,800,000, and it has no findings against it.",
+        "basis": "locations.0"
+      },
+      {
+        "text": "The stated total of $9,600,000 matches the sum of the two location values.",
+        "basis": "statedTotal"
+      },
+      {
+        "text": "The claims report covers September 30, 2021 to December 10, 2026, but the information provided here does not include any claim details.",
+        "basis": "claimsFrom"
+      }
+    ],
+    "email": null,
+    "queue": "outside",
+    "usage": {
+      "model": "claude-opus-5-6",
+      "input": 1903,
+      "output": 546
+    }
+  },
+  "seconds": 19
+}

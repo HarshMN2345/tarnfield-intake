@@ -1,0 +1,174 @@
+{
+  "guide": "2027-Q1",
+  "reading": {
+    "submission": {
+      "insured": {
+        "value": "Ridgeway Foods",
+        "source": {
+          "file": "application.pdf",
+          "page": 1,
+          "quote": "Named insured Ridgeway Foods"
+        }
+      },
+      "industry": {
+        "value": "Food processing",
+        "source": {
+          "file": "application.pdf",
+          "page": 1,
+          "quote": "Nature of business Food processing"
+        }
+      },
+      "startDate": {
+        "value": "2027-02-20",
+        "source": {
+          "file": "application.pdf",
+          "page": 1,
+          "quote": "Proposed start date February 20, 2027"
+        }
+      },
+      "statedTotal": {
+        "value": 9100000,
+        "source": {
+          "file": "application.pdf",
+          "page": 1,
+          "quote": "Total insured value $9,100,000"
+        }
+      },
+      "claimsFrom": {
+        "value": "2022-08-01",
+        "source": {
+          "file": "claims.pdf",
+          "page": 1,
+          "quote": "Period covered August 1, 2022 to August 12, 2026"
+        }
+      },
+      "claimsIssued": {
+        "value": "2026-08-12",
+        "source": {
+          "file": "claims.pdf",
+          "page": 1,
+          "quote": "Issued on August 12, 2026"
+        }
+      },
+      "locations": [
+        {
+          "address": {
+            "value": "5400 Packers Ave, Peoria",
+            "source": {
+              "file": "schedule.xlsx",
+              "page": 1,
+              "quote": "5400 Packers Ave, Peoria"
+            }
+          },
+          "state": {
+            "value": "IL",
+            "source": {
+              "file": "schedule.xlsx",
+              "page": 1,
+              "quote": "5400 Packers Ave, Peoria | IL"
+            }
+          },
+          "building": {
+            "value": "Masonry non-combustible",
+            "source": {
+              "file": "schedule.xlsx",
+              "page": 1,
+              "quote": "Masonry non-combustible"
+            }
+          },
+          "yearBuilt": {
+            "value": 1999,
+            "source": {
+              "file": "schedule.xlsx",
+              "page": 1,
+              "quote": "Masonry non-combustible | 1999"
+            }
+          },
+          "insuredValue": {
+            "value": 9100000,
+            "source": {
+              "file": "schedule.xlsx",
+              "page": 1,
+              "quote": "1999 | 9100000"
+            }
+          }
+        }
+      ]
+    },
+    "unsupported": [],
+    "usage": {
+      "model": "claude-opus-5-6",
+      "input": 2368,
+      "output": 577
+    }
+  },
+  "checked": {
+    "findings": [
+      {
+        "kind": "missing",
+        "rule": "claims",
+        "about": "claimsFrom",
+        "detail": "The claims history covers less than 5 years."
+      },
+      {
+        "kind": "missing",
+        "rule": "claims",
+        "about": "claimsIssued",
+        "detail": "The claims history was issued 140 days ago. The limit is 90."
+      }
+    ],
+    "total": 9100000,
+    "signer": "underwriter"
+  },
+  "checking": {
+    "notes": [],
+    "searches": [
+      "Ridgeway Foods",
+      "Ridgeway",
+      "5400 Packers Ave",
+      "Packers",
+      "5400",
+      "Peoria",
+      "Ridge",
+      "Packer"
+    ],
+    "usage": {
+      "model": "claude-opus-5-6",
+      "input": 5710,
+      "output": 661
+    }
+  },
+  "draft": {
+    "recommendation": "ask_broker",
+    "summary": "The claims history for Ridgeway Foods covers less than 5 years and was issued 140 days ago, past the 90-day limit. We suggest asking the broker for an updated claims history before review continues.",
+    "reasons": [
+      {
+        "text": "The claims history covers less than 5 years.",
+        "basis": "finding.0"
+      },
+      {
+        "text": "The period covered starts on August 1, 2022 and ends on August 12, 2026.",
+        "basis": "claimsFrom"
+      },
+      {
+        "text": "The claims history was issued 140 days ago, and the limit is 90 days.",
+        "basis": "finding.1"
+      },
+      {
+        "text": "The stated total insured value of $9,100,000 matches the value listed for the one location, 5400 Packers Ave, Peoria, IL.",
+        "basis": "statedTotal"
+      }
+    ],
+    "email": {
+      "subject": "Ridgeway Foods: updated claims history needed",
+      "body": "Hello,\n\nThank you for sending the submission for Ridgeway Foods, with a proposed start date of February 20, 2027.\n\nCould you please send an updated claims history to replace claims.pdf? The current document covers August 1, 2022 to August 12, 2026, and was issued on August 12, 2026. We need a claims history that:\n\n- covers at least the last 5 years, and\n- was issued within the last 90 days.\n\nThank you for your help.\n\nTarnfield Underwriting"
+    },
+    "queue": "ask",
+    "usage": {
+      "model": "claude-opus-5-6",
+      "input": 1730,
+      "output": 467
+    }
+  },
+  "seconds": 17
+}
