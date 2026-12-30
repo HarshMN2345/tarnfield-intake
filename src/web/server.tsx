@@ -21,7 +21,8 @@ app.use(async (c, next) => {
   c.header('X-Content-Type-Options', 'nosniff'); c.header('Referrer-Policy', 'same-origin'); c.header('Cache-Control', 'no-store')
   c.header('Content-Security-Policy', "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'")
 })
-app.use(csrf())
+// The host ends HTTPS before us, so compare the host name and not the whole address.
+app.use(csrf({ origin: (origin, c) => URL.canParse(origin) && new URL(origin).host === c.req.header('host') }))
 app.use(bodyLimit({ maxSize: 20 * 1024 * 1024 }))
 app.get('/health', (c) => c.text('ok'))
 app.get('/enter', (c) => c.html(<SignIn coded={!!code} />))
