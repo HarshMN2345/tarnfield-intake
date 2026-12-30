@@ -1,10 +1,12 @@
+/** @jsxRuntime automatic */
+/** @jsxImportSource hono/jsx */
 import { raw } from 'hono/html'
 import type { Child } from 'hono/jsx'
 import type { Page } from '../agents/files.ts'
 import { queue } from '../agents/writer.ts'
 import { decides, people, type Person } from '../people.ts'
 import type { Fact } from '../rules/rules.ts'
-import type { Event, Row } from '../store.ts'
+import type { Event, Row } from '../store/index.ts'
 import css from './style.css' with { type: 'text' }
 
 const money = (n: number) => `$${n.toLocaleString('en-US')}`
