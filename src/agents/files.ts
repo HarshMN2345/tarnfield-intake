@@ -1,13 +1,20 @@
 import ExcelJS from 'exceljs'
-import { extractText, getDocumentProxy } from 'unpdf'
+import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs'
 
 export type Page = { file: string; page: number; text: string }
 
 export async function pages(file: string, bytes: Uint8Array): Promise<Page[]> {
   if (file.endsWith('.pdf')) {
-    // unpdf takes ownership of the buffer, so it gets a copy.
-    const { text } = await extractText(await getDocumentProxy(bytes.slice()))
-    return text.map((text, i) => ({ file, page: i + 1, text }))
+    // The reader takes ownership of the buffer, so it gets a copy. It needs no web assembly here, which keeps memory low.
+    const opening = getDocument({ data: bytes.slice(), useWasm: false, verbosity: 0 })
+    const doc = await opening.promise
+    const out: Page[] = []
+    for (let page = 1; page <= doc.numPages; page++) {
+      const { items } = await (await doc.getPage(page)).getTextContent()
+      out.push({ file, page, text: items.map((item) => ('str' in item ? item.str + (item.hasEOL ? '\n' : '') : '')).join('') })
+    }
+    await opening.destroy()
+    return out
   }
   if (file.endsWith('.xlsx')) {
     const book = new ExcelJS.Workbook()

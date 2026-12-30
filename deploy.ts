@@ -39,8 +39,7 @@ await existing(storage.createBucket({ bucketId, name: 'Submission files', maximu
 console.log('Database and storage are ready.')
 
 const scopes = [ProjectKeyScopes.RowsRead, ProjectKeyScopes.RowsWrite, ProjectKeyScopes.FilesRead, ProjectKeyScopes.FilesWrite, ProjectKeyScopes.ExecutionsWrite]
-// Opening a PDF takes about 600 MB.
-const settings = { functionId, runtimeSpecification: 's-2vcpu-2gb', name: 'Tarnfield submissions', runtime: Runtime.Bun13, execute: ['any'], timeout: 300, logging: true, entrypoint: 'src/web/appwrite.ts', commands: 'bun install --production', scopes }
+const settings = { functionId, runtimeSpecification: 's-0.5vcpu-512mb', name: 'Tarnfield submissions', runtime: Runtime.Bun13, execute: ['any'], timeout: 300, logging: true, entrypoint: 'src/web/appwrite.ts', commands: 'bun install --production', scopes }
 if (!(await existing(functions.create(settings)))) await functions.update(settings)
 for (const [key, value] of Object.entries({ NODE_ENV: 'production', ANTHROPIC_API_KEY: await need('ANTHROPIC_API_KEY', 'Anthropic API key', 'sk-ant-'), ACCESS_CODE: await kept('ACCESS_CODE', 5), SESSION_SECRET: await kept('SESSION_SECRET', 32) })) {
   const variableId = key.toLowerCase()
