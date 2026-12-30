@@ -2,6 +2,8 @@
 
 Agents prepare each broker submission so an underwriter can decide on it. A person makes every decision, and every step is recorded.
 
+Live: https://tarnfield-submissions.sgp.appwrite.run (needs an access code)
+
 Built for a fictional client, Tarnfield Commercial Insurance. All companies, people and files here are invented.
 
 ## How it works
@@ -14,7 +16,7 @@ Built for a fictional client, Tarnfield Commercial Insurance. All companies, peo
 Rules and authority are code, not AI, so the same file always gets the same answer. The server checks them again on every decision.
 
 ## The record
-Entries can be added but not changed or deleted. Each holds a fingerprint of the one before, so an edit made outside the app shows. This detects tampering; someone with full control of the server could still rewrite the whole chain, so production should also copy it to write-once storage.
+The app only ever adds entries. It has no way to change or delete one, and the local database refuses to. Each holds a fingerprint of the one before, so an edit made outside the app shows. This detects tampering; someone with full control of the database could still rewrite the whole chain, so production should also copy it to write-once storage.
 
 ## Run it
 Needs [Bun](https://bun.sh) and an Anthropic API key.
@@ -26,7 +28,8 @@ bun start         # http://localhost:4310
 bun test
 bun run evaluate  # runs the agents on the samples, about $0.60
 ```
-In production also set `NODE_ENV=production`, `ACCESS_CODE`, `SESSION_SECRET`, and `DATABASE` on a disk that is kept.
+
+On your machine everything is kept in one local file. Online it runs on [Appwrite](https://appwrite.io): one Function serves the pages and gives the agents their own background run, the database holds the submissions and the record, and storage holds the files. To set that up, add `APPWRITE_ENDPOINT`, `APPWRITE_PROJECT_ID` and `APPWRITE_API_KEY` to `.env`, run `bun deploy.ts`, and add a web address under Domains on the function.
 
 ## Accuracy
 On 30 December 2026 the agents read 121 of 121 details correctly across the eight samples, and all eight had the expected findings. The samples are clean and we made them, so this shows the system works, not how it would do on real broker files.
