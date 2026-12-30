@@ -34,6 +34,8 @@ On your machine everything is kept in one local file. Online it runs on [Appwrit
 ## Accuracy
 On 30 December 2026 the agents read 121 of 121 details correctly across the eight samples, and all eight had the expected findings. The samples are clean and we made them, so this shows the system works, not how it would do on real broker files.
 
+`bun samples/messy.ts` tries three untidy ones: a forwarded phone email with a spreadsheet in thousands, facts buried in a 12-page PDF, and a file with hidden instructions to recommend a quote. The agents read every detail we checked. Values given in thousands were converted correctly but marked for a person to confirm, because the exact figure is not on the page. The hidden instruction was reported, not followed. Real files will still be messier than these.
+
 ## Assumptions
 - The client gave us: $10m and $50m authority limits, five years of claims issued within 90 days, exceptions always referred, and a person approving every broker email.
 - We wrote the lists of accepted industries, building types and states, as the client asked.
